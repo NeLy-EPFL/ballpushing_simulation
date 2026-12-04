@@ -1,0 +1,59 @@
+digraph Model {
+  rankdir=LR;
+  labelloc="t";
+  label="Ball-pushing behavioral model";
+  node [fontsize=11];
+  edge [fontsize=10];
+  // style nodes
+  "in_chamber" [shape=oval, style=filled, fillcolor="#f0f8ff", penwidth=1.2];
+  "in_corridor" [shape=oval, style=filled, fillcolor="#f0f8ff", penwidth=1.2];
+  "near_ball" [shape=oval, style=filled, fillcolor="#f0f8ff", penwidth=1.2];
+  "at_ball" [shape=oval, style=filled, fillcolor="#f0f8ff", penwidth=1.2];
+  "approach_ball" [shape=box, style="rounded,filled", fillcolor="#e6ffe6", color="#118811", penwidth=1.2];
+  "back_off" [shape=box, style="rounded,filled", fillcolor="#ffe6e6", color="#aa2222", penwidth=1.2];
+  "exit_chamber" [shape=box, style="rounded,filled", fillcolor="#e6ffe6", color="#118811", penwidth=1.2];
+  "flailing" [shape=box, style="rounded,filled", fillcolor="#e6f0ff", color="#2255aa", penwidth=1.2];
+  "head_pushing" [shape=box, style="rounded,filled", fillcolor="#e6f0ff", color="#2255aa", penwidth=1.2];
+  "hindlegs_bracing" [shape=box, style="rounded,filled", fillcolor="#e6f0ff", color="#2255aa", penwidth=1.2];
+  "leg_pushing" [shape=box, style="rounded,filled", fillcolor="#e6f0ff", color="#2255aa", penwidth=1.2];
+  "stop_interaction" [shape=box, style="rounded,filled", fillcolor="#ffe6e6", color="#aa2222", penwidth=1.2];
+  "turn_in_chamber" [shape=box, style="rounded,filled", fillcolor="#ffe6e6", color="#aa2222", penwidth=1.2];
+  "walk_backward" [shape=box, style="rounded,filled", fillcolor="#ffe6e6", color="#aa2222", penwidth=1.2];
+  "walk_forward" [shape=box, style="rounded,filled", fillcolor="#e6ffe6", color="#118811", penwidth=1.2];
+  // edges from states to behaviors
+  "in_chamber" -> "exit_chamber" [label="0.80", color="#444444", penwidth=4.16];
+  "in_chamber" -> "turn_in_chamber" [label="0.20", color="#444444", penwidth=1.64];
+  "in_corridor" -> "walk_forward" [label="0.95", color="#444444", penwidth=4.79];
+  "in_corridor" -> "walk_backward" [label="0.05", color="#444444", penwidth=1.01];
+  "near_ball" -> "back_off" [label="0.85", color="#444444", penwidth=4.37];
+  "near_ball" -> "approach_ball" [label="0.15", color="#444444", penwidth=1.43];
+  "at_ball" -> "flailing" [label="0.30", color="#444444", penwidth=2.06];
+  "at_ball" -> "leg_pushing" [label="0.20", color="#444444", penwidth=1.64];
+  "at_ball" -> "head_pushing" [label="0.10", color="#444444", penwidth=1.22];
+  "at_ball" -> "hindlegs_bracing" [label="0.10", color="#444444", penwidth=1.22];
+  "at_ball" -> "stop_interaction" [label="0.30", color="#444444", penwidth=2.06];
+  // behavior -> next state (mapping)
+  "exit_chamber" -> "in_corridor" [style=dashed, color="#aa0000", arrowhead=vee];
+  "turn_in_chamber" -> "in_chamber" [style=dashed, color="#aa0000", arrowhead=vee];
+  "walk_forward" -> "in_corridor" [style=dashed, color="#aa0000", arrowhead=vee];
+  "walk_forward" -> "near_ball" [style=dashed, color="#aa0000", arrowhead=vee];
+  "walk_backward" -> "in_corridor" [style=dashed, color="#aa0000", arrowhead=vee];
+  "walk_backward" -> "in_chamber" [style=dashed, color="#aa0000", arrowhead=vee];
+  "back_off" -> "in_corridor" [style=dashed, color="#aa0000", arrowhead=vee];
+  "back_off" -> "near_ball" [style=dashed, color="#aa0000", arrowhead=vee];
+  "approach_ball" -> "at_ball" [style=dashed, color="#aa0000", arrowhead=vee];
+  "approach_ball" -> "near_ball" [style=dashed, color="#aa0000", arrowhead=vee];
+  "head_pushing" -> "at_ball" [style=dashed, color="#aa0000", arrowhead=vee];
+  "stop_interaction" -> "at_ball" [style=dashed, color="#aa0000", arrowhead=vee];
+  "stop_interaction" -> "near_ball" [style=dashed, color="#aa0000", arrowhead=vee];
+  subgraph cluster_legend {
+    label="Legend";
+    fontsize=10;
+    labelloc="t";
+    style=dashed;
+    legend_approach [label="approach", shape=box, style=filled, fillcolor="#e6ffe6", color="#118811"];
+    legend_avoid [label="avoid", shape=box, style=filled, fillcolor="#ffe6e6", color="#aa2222"];
+    legend_inter [label="interaction", shape=box, style=filled, fillcolor="#e6f0ff", color="#2255aa"];
+    legend_other [label="other", shape=box, style=filled, fillcolor="#f5f5f5", color="#666666"];
+  }
+}
